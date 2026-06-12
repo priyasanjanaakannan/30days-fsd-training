@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sum of Digits</title>
+</head>
+<body>
+    <h1>Sum of Digits Example</h1>
+    <input type="number" id="num1" placeholder="First number">
+    <input type="number" id="num2" placeholder="Second number">
+    <button onclick="calculateSum()">Calculate</button>
+    <p style="color:rgb(98, 16, 175);" id="sumResult"></p>
+    <p style="color:rgb(123, 17, 223);" id="digitResult"></p>
+    <script>
+        function calculateSum() {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            let sum = num1 + num2;
+            let sumOfDigits = 0;
+            let temp = sum;
+            while (temp > 0) {
+                sumOfDigits += temp % 10;
+                temp = Math.floor(temp / 10);
+            }
+            document.getElementById("sumResult").textContent = 
+                "The sum of " + num1 + " and " + num2 + " is: " + sum;
+
+            let resultText = "The sum of digits is " + sumOfDigits + " and it's ";
+            if (sumOfDigits % 2 === 0) {
+                resultText += "Even";
+            } else {
+                resultText += "Odd";
+           }
+
+
+            document.getElementById("digitResult").textContent = resultText;
+        }
+    </script>
+</body>
+</html>

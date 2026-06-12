@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Conditional Statements</title>
+</head>
+<body>
+    <h1>Conditional Statements Example</h1>
+    <button onclick="handleClick()">Check Value</button>
+    <p  style="color:blueviolet;" id="result"></p>
+    <script>
+        function handleClick() {
+            let x = 122;
+            if (x>=10 && x<=50) {
+                console.log("x is between 10 and 50");
+                document.getElementById("result").textContent = "x is between 10 and 50";
+            } else if (x>50 && x<=100) {
+                console.log("x is between 51 and 100");
+                document.getElementById("result").textContent = "x is between 51 and 100";
+            } else if (x>100) {
+                console.log("x is greater than 100");
+                document.getElementById("result").textContent = "x is greater than 100";
+            }else {
+                console.log("x is less than 10");
+                document.getElementById("result").textContent = "x is less than 10";
+            }
+        }
+    </script>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Train Berth Finder</title>
+</head>
+<body>
+    <h1>Train Berth Finder</h1>
+    <label>Enter Seat Number: </label>
+    <input type="number" id="seatNum" placeholder="Seat number">
+    <br><br>
+    <input type="number" id="trainclass" placeholder="Train class (2 or 3)">
+    <button onclick="checkBerth()">Check Berth</button>
+    <p style="color:blueviolet;" id="result"></p>
+    <script>
+        function checkBerth() {
+            let seatNum = Number(document.getElementById("seatNum").value);
+            let trainclass = Number(document.getElementById("trainclass").value);
+            let berthType = "";
+            if (trainclass == 3) {   // 3AC
+                if (seatNum < 1 || seatNum > 80) {
+                    document.getElementById("result").textContent ="Invalid seat number for 3AC (1-80)";
+                }
+                let pos = seatNum % 8;
+                if (pos === 1 || pos === 4) {
+                    berthType = "Lower Berth";
+                }
+                else if (pos === 2 || pos === 5) {
+                    berthType = "Middle Berth";
+                }
+                else if (pos === 3 || pos === 6) {
+                    berthType = "Upper Berth";
+                }
+                else if (pos === 7) {
+                    berthType = "Side Lower Berth";
+                }
+                else {
+                    berthType = "Side Upper Berth";
+                }
+            }
+            else if (trainclass == 2) {   // 2AC
+                if (seatNum < 1 || seatNum > 60) {
+                    document.getElementById("result").textContent =
+                        "Invalid seat number for 2AC (1-60)";
+                    return;
+                }
+                let pos = seatNum % 6;
+                if (pos === 1 || pos === 3) {
+                    berthType = "Lower Berth";
+                }
+                else if (pos === 2 || pos === 4) {
+                    berthType = "Upper Berth";
+                }
+                else if (pos === 5) {
+                    berthType = "Side Lower Berth";
+                }
+                else {
+                    berthType = "Side Upper Berth";
+                }
+            }
+            else {
+                document.getElementById("result").textContent =
+                    "Enter Train Class as 2 or 3";
+                return;
+            }
+            document.getElementById("result").textContent =
+                "Seat " + seatNum + " : " + berthType;
+        }
+    </script>
+</body>
+</html>
